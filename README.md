@@ -87,11 +87,13 @@ geneXplore_XWAS_Browser/
         ├── Xchr_modeling_fig.jpg            ← X-chromosome modeling overview
         ├── home_search_example.png          ← searching from home page
         ├── stratification_dropdown.png      ← stratification dropdown menu
-        ├── miami_plot_example.png           ← Miami plot
-        ├── phewas_plot_example.png          ← PheWAS plot
-        ├── top_hits_example.png             ← stacked locus zoom plot
         ├── phenotypes_table_example.png     ← phenotypes table
-        └── download_example.png             ← downloaded summary stat format
+        ├── miami_plot_example.png           ← Miami plot
+        ├── download_example.png             ← downloaded summary stat format
+        ├── gene_page_example.png            ← gene page overview
+        ├── top_hits_example.png             ← stacked locus zoom plot
+        └── phewas_plot_example.png          ← PheWAS plot
+
 ```
 
 ---
