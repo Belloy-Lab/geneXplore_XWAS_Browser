@@ -136,4 +136,3 @@ On the variant page:
 ## 8. Contact and Data Submission
 
 If you would like to have your XWAS summary statistics included in geneXplore, please contact us at **noahc@wustl.edu** or **belloy@wustl.edu**. Summary statistics must be X-chromosome-only and aligned to GRCh38.
-
