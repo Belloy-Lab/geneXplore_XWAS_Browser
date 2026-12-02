@@ -10,10 +10,10 @@ geneXplore is an interactive browser for exploring X-chromosome-wide association
 
 The search bar on the home page accepts:
 - **Phenotype name** — e.g. `Alzheimer's disease`
-- **Gene name** — e.g. `SLC9A7`
-- **Variant** — e.g. `chrX-46691127-A-C | rs5924530`
+- **Gene name** — e.g. `SLC9A7`. Selecting a gene opens its gene page, where you can overlay phenotypes in a stacked LocusZoom plot (see Section 6).
+- **Variant** — e.g. `chrX-46691127-A-C | rs5924530`. Selecting a variant opens its variant page with the PheWAS plot (see Section 7).
 
-![Stratification dropdown](docs/images/home_search_example.png)
+![Home page search](docs/images/home_search_example.png)
 
 ---
 
@@ -60,7 +60,7 @@ All results in geneXplore are stratified by **ancestry** and **sex modeling appr
 The Manhattan plot displays association results across the X chromosome. The Miami plot displays two strata simultaneously (top and bottom panels) for direct visual comparison.
 
 - The horizontal dashed line represents the suggestive significance threshold of **P < 1×10⁻⁵**, chosen to reflect the reduced multiple testing burden of X-chromosome-only analyses
-- **Note:** Gene labels are only shown for top variants with **P < 1×10<sup>-6</sup>**, to reduce the number of visualized genes and focus on the most significant associations
+- **Note:** Gene labels are only shown for top variants with **P < 1×10<sup>-5</sup>**, to reduce the number of visualized genes and focus on the most significant associations
 - Hovering over a variant displays its chromosome position, alleles, and p-value
 - Clicking a variant navigates to its variant page with full association details and locus zoom plots
 
@@ -89,25 +89,45 @@ Summary statistics for any phenotype-stratum combination can be downloaded direc
 
 ---
 
-## 6. Top Hits
+## 6. Top Hits and Gene View
 
-The Top Hits tab allows users to visually explore genetic overlap (pleiotropy) across multiple phenotypes simultaneously within a focused genomic region.
+### Top Hits tab
 
-Key features:
-- **Multi-phenotype display** — stack multiple traits on the same zoomed-in genomic region to assess co-localization
-- **Toggle traits** — show or hide individual phenotypes interactively
-- **Adjust region** — zoom in or out to a genomic region of interest
-- **Tagging variant** — select a lead variant to anchor the regional view
-- **LD population** — choose the reference population used to calculate linkage disequilibrium (LD)
-- **Download** — export the regional plot directly
+The Top Hits tab lists the top associated variant for every phenotype-stratum combination in the browser. Use the filters at the top (category, phenotype, ancestry/ethnicity, sex/model) to narrow the table, sort by any column (e.g. p-value), and use **Download CSV** to export the filtered table. From the table you can:
+- Click a **phenotype** to open its Manhattan/Miami plot page
+- Click a **top variant** to open its variant page and PheWAS plot (see Section 7)
+- Click a **nearest gene** to open that gene's page
 
 ![Top Hits example](docs/images/top_hits_example.png)
 
+### Gene page and stacked LocusZoom plot
+
+The gene page lets you visually explore genetic overlap (pleiotropy) across multiple phenotypes in the region around a gene. There are two ways to reach it:
+- Search for a valid gene name on the home page and select the gene from the dropdown
+- Click a gene name in the **Nearest Gene(s)** column of the Top Hits tab
+
+On the gene page:
+- **Choose phenotypes** — the table lists the phenotypes with associations near the gene (with the top variant's location relative to the gene, or "within the gene", and its p-value). Tick the **LZ plot(s)** checkbox for each phenotype you want to overlay. Use the category, phenotype, ancestry/ethnicity and sex/model filters above the table to find phenotypes of interest.
+- **Stacked LocusZoom plot** — the selected phenotypes are shown stacked in the same genomic region below the table, to assess co-localization. Untick a phenotype to remove it.
+- **Adjust region** — use the navigation buttons above the plot to move or zoom in and out of the region
+- **Tagging variant** — select a lead variant to anchor the regional view
+- **LD population** — choose the reference population used to calculate linkage disequilibrium (LD)
+- **Download** — save the plot as PNG or SVG, or use **Download CSV** for the table
+
+![Gene page example](docs/images/gene_page_example.png)
+
 ---
 
-## 7. PheWAS Plot
+## 7. Variant Page and PheWAS Plot
 
-The PheWAS (Phenome-Wide Association Study) plot displays association results for a single variant across all phenotypes in the browser. This is useful for assessing the pleiotropic effects of a variant of interest across traits and disease categories. From the home page you can search a variant by its chromosome position or rsID, and the resulting PheWAS plot will show the variant's associations across all phenotypes, stratifications, and categories. Users can download associations for the variant of interest across all traits and stratifications directly from the PheWAS plot page.
+The variant page displays a PheWAS (Phenome-Wide Association Study) plot: association results for a single variant across all phenotypes in the browser. This is useful for assessing the pleiotropic effects of a variant of interest across traits and disease categories. There are two ways to reach it:
+- Search for a variant on the home page (by chromosome position or rsID) and select it
+- Click a variant in the **Top Hits** tab
+
+On the variant page:
+- Each selected stratum (e.g. European, Male and European, Female) is shown as its own panel, with phenotypes grouped by category along the x-axis and association strength on the y-axis
+- Use the dropdowns to **choose categories** and **choose strata**, or tick **Show All Stratifications** to display every available stratum
+- Use **Download CSV** to download the variant's associations across all traits and stratifications
 
 ![PheWAS plot example](docs/images/phewas_plot_example.png)
 
@@ -116,3 +136,4 @@ The PheWAS (Phenome-Wide Association Study) plot displays association results fo
 ## 8. Contact and Data Submission
 
 If you would like to have your XWAS summary statistics included in geneXplore, please contact us at **noahc@wustl.edu** or **belloy@wustl.edu**. Summary statistics must be X-chromosome-only and aligned to GRCh38.
+
